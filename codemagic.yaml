@@ -1,9 +1,10 @@
 workflows:
   android-build:
     name: Android Build (from ZIP)
+    max_build_duration: 60
     environment:
       flutter: stable
-      java: 11
+      java: 17
     triggering:
       events:
         - push
@@ -15,23 +16,21 @@ workflows:
         script: |
           echo "Extracting project from pakchat_pro_complete.zip..."
           unzip -o pakchat_pro_complete.zip
-          # Move contents to current directory if they are inside a subfolder
           if [ -d "pakchat_pro" ]; then
             mv pakchat_pro/* .
             mv pakchat_pro/.* . 2>/dev/null || true
             rmdir pakchat_pro
           fi
-      - name: Set up Flutter
-        script: | 
-          flutter pub get
-      - name: Build Android Release
-        script: | 
+      - name: Get Flutter packages
+        script: |
+          flutter packages pub get
+      - name: Build Android APK
+        script: |
           flutter build apk --release
     artifacts:
       - build/app/outputs/flutter-apk/*.apk
     publishing:
       email:
         recipients:
-          - user@example.com
-        success: true
-        failure: true
+          - mraliraza2028@gmail.com
+          
